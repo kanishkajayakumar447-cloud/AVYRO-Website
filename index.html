@@ -1,41 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AVYRO — Design Your Life. Define Your Future.</title>
-<meta name="description" content="AVYRO is your personal growth companion for planning, learning, habits, wellbeing and building a better future.">
+<title>AVYRO | Design Your Life. Define Your Future.</title>
+<meta name="description" content="AVYRO is a personal growth application designed to help you organize your life, learn new skills, build healthy habits and grow every day.">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --bg: #f7f6f2;
-    --surface: #ffffff;
-    --green: #557967;
-    --dark: #263d32;
-    --soft: #e8eee8;
-    --lavender: #eeeaf5;
-    --peach: #f6e9df;
-    --text: #35443a;
-    --muted: #7a847b;
+    --bg: #f7f8f5;
+    --green: #567866;
+    --dark: #263a30;
+    --text: #34443a;
+    --muted: #77847a;
+    --white: #ffffff;
+    --sage: #e5eee6;
+    --lavender: #efebf7;
+    --peach: #f8eee5;
+    --border: #e7ebe5;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
+    font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--dark);
+    line-height: 1.25;
 }
 
 a {
@@ -48,37 +52,57 @@ a {
     margin: auto;
 }
 
-/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,248,245,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
 
-.navbar {
+.nav-inner {
+    height: 75px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 0;
 }
 
 .logo {
+    font-family: 'Manrope', sans-serif;
     font-size: 27px;
     font-weight: 800;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     color: var(--green);
 }
 
-.navlinks {
+.logo span {
+    font-size: 11px;
+    display: block;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: -5px;
+}
+
+.nav-links {
     display: flex;
     align-items: center;
     gap: 25px;
-    font-size: 14px;
 }
 
-.navlinks a:hover {
+.nav-links a {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.nav-links a:hover {
     color: var(--green);
 }
 
 .btn {
     display: inline-block;
-    padding: 13px 25px;
-    border-radius: 30px;
+    padding: 12px 24px;
+    border-radius: 12px;
     background: var(--green);
     color: white;
     font-weight: 600;
@@ -86,46 +110,43 @@ a {
 }
 
 .btn:hover {
-    background: var(--dark);
     transform: translateY(-2px);
+    background: var(--dark);
 }
 
-.btn-light {
-    background: white;
+.btn-outline {
+    border: 1px solid #cbd8ce;
     color: var(--green);
-    border: 1px solid #dce5dc;
+    background: transparent;
 }
-
-.btn-light:hover {
-    background: var(--soft);
-    color: var(--dark);
-}
-
-.small-tag {
-    display: inline-block;
-    background: var(--soft);
-    color: var(--green);
-    padding: 7px 14px;
-    border-radius: 30px;
-    font-size: 13px;
-}
-
-/* HERO */
 
 .hero {
-    padding: 80px 0 100px;
+    padding: 95px 0 85px;
+    overflow: hidden;
+}
+
+.hero-grid {
     display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 55px;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 50px;
     align-items: center;
 }
 
+.tag {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--green);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
 .hero h1 {
-    font-size: clamp(45px, 6vw, 76px);
-    line-height: 1.1;
-    color: var(--dark);
-    margin: 25px 0;
+    font-size: clamp(42px, 6vw, 72px);
     letter-spacing: -2px;
+    margin-bottom: 22px;
 }
 
 .hero h1 span {
@@ -133,185 +154,130 @@ a {
 }
 
 .hero p {
-    font-size: 17px;
+    max-width: 560px;
     color: var(--muted);
-    max-width: 580px;
-    margin-bottom: 28px;
+    font-size: 17px;
+    margin-bottom: 30px;
 }
 
-.buttons {
+.hero-buttons {
     display: flex;
-    gap: 13px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-.hero-visual {
-    min-height: 400px;
+.hero-art {
+    background: linear-gradient(145deg, #e5eee6, #eee9f6, #f7eee5);
     border-radius: 35px;
-    background: linear-gradient(135deg, #e4ede5, #eee9f5, #f5e9df);
+    min-height: 420px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    padding: 25px;
+    padding: 35px;
 }
 
 .phone {
-    background: white;
-    width: 260px;
-    padding: 25px;
-    border-radius: 28px;
-    box-shadow: 0 30px 70px #394d3d22;
-    transform: rotate(-3deg);
+    width: 245px;
+    background: #fff;
+    border: 8px solid #293b32;
+    border-radius: 35px;
+    padding: 22px 15px;
+    box-shadow: 0 25px 60px rgba(43,63,50,.15);
+    transform: rotate(-4deg);
 }
 
 .phone-top {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
 }
 
 .phone h3 {
-    color: var(--dark);
+    font-size: 19px;
     margin-bottom: 6px;
 }
 
-.phone p {
-    font-size: 12px;
-    margin-bottom: 15px;
-}
-
-.task {
-    background: #f5f7f4;
-    border-radius: 12px;
-    padding: 12px;
-    margin: 9px 0;
-    font-size: 13px;
-}
-
-.task.done {
-    color: var(--green);
+.phone small {
+    color: var(--muted);
 }
 
 .progress {
-    background: #e4e9e3;
-    height: 7px;
+    background: #edf1ed;
+    height: 8px;
     border-radius: 20px;
-    margin-top: 15px;
+    margin: 12px 0;
 }
 
-.progress-fill {
-    background: var(--green);
-    width: 70%;
+.progress div {
     height: 100%;
+    width: 65%;
+    background: var(--green);
     border-radius: 20px;
 }
 
-.floating {
-    position: absolute;
-    background: white;
-    padding: 15px 20px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px #00000010;
-    font-size: 13px;
+.phone-card {
+    padding: 13px;
+    margin-top: 12px;
+    background: var(--sage);
+    border-radius: 15px;
+    font-size: 12px;
 }
 
-.floating.one {
-    top: 35px;
-    right: 10px;
+.phone-card.purple {
+    background: var(--lavender);
 }
 
-.floating.two {
-    bottom: 35px;
-    left: 10px;
+.phone-card.orange {
+    background: var(--peach);
 }
 
-/* SECTIONS */
+.phone-card b {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--dark);
+}
 
 section {
     padding: 80px 0;
 }
 
-.heading {
+.section-heading {
     text-align: center;
-    max-width: 700px;
-    margin: 0 auto 50px;
+    max-width: 720px;
+    margin: 0 auto 45px;
 }
 
-.heading h2 {
-    font-size: 38px;
-    color: var(--dark);
-    margin: 15px 0;
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 15px;
 }
 
-.heading p {
+.section-heading p {
     color: var(--muted);
 }
 
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.feature {
-    background: var(--surface);
-    padding: 30px;
-    border-radius: 24px;
-    border: 1px solid #eceee9;
-    transition: .25s;
-}
-
-.feature:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px #354d3810;
-}
-
-.icon {
-    width: 55px;
-    height: 55px;
-    display: grid;
-    place-items: center;
-    border-radius: 17px;
-    font-size: 25px;
-    margin-bottom: 20px;
-}
-
-.green { background: var(--soft); }
-.purple { background: var(--lavender); }
-.orange { background: var(--peach); }
-
-.feature h3 {
-    color: var(--dark);
-    margin-bottom: 9px;
-}
-
-.feature p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-/* ABOUT */
-
-.about-section {
-    background: #e9eee8;
-    border-radius: 35px;
-    padding: 60px;
+.about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 45px;
+    gap: 35px;
     align-items: center;
 }
 
-.about-section h2 {
-    font-size: 38px;
-    color: var(--dark);
-    margin: 18px 0;
+.about-box {
+    background: var(--sage);
+    padding: 40px;
+    border-radius: 25px;
 }
 
-.about-section p {
-    color: #68776b;
+.about-box h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: #586c5d;
 }
 
 .values {
@@ -321,202 +287,297 @@ section {
 
 .value {
     background: white;
-    padding: 20px;
-    border-radius: 18px;
+    padding: 22px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
 }
 
-.value strong {
-    display: block;
+.value h4 {
     margin-bottom: 5px;
-    color: var(--dark);
 }
 
-.value span {
+.value p {
     font-size: 14px;
     color: var(--muted);
 }
 
-/* HOW IT WORKS */
+.features {
+    background: #eef2ed;
+}
 
-.steps {
+.feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 27px;
+    border-radius: 22px;
+    transition: .25s;
+    border: 1px solid #edf0eb;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(50,70,55,.07);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: var(--sage);
+    border-radius: 15px;
+    margin-bottom: 17px;
+}
+
+.feature:nth-child(3n+2) .feature-icon {
+    background: var(--lavender);
+}
+
+.feature:nth-child(3n) .feature-icon {
+    background: var(--peach);
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.feature p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.learning {
+    background: white;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.learning-card {
+    border-radius: 25px;
+    padding: 35px;
+}
+
+.learning-card.green {
+    background: var(--sage);
+}
+
+.learning-card.purple {
+    background: var(--lavender);
+}
+
+.learning-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.learning-card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.learning-card ul {
+    list-style: none;
+}
+
+.learning-card li {
+    padding: 7px 0;
+}
+
+.learning-card li::before {
+    content: "✓ ";
+    color: var(--green);
+    font-weight: bold;
+}
+
+.tech {
+    background: #eef2ed;
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.tech-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 23px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .step {
     text-align: center;
-    padding: 28px;
+    padding: 25px 20px;
 }
 
-.number {
-    width: 55px;
-    height: 55px;
-    background: var(--soft);
-    color: var(--green);
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--green);
+    color: white;
     border-radius: 50%;
     display: grid;
     place-items: center;
     margin: 0 auto 18px;
-    font-weight: 800;
-    font-size: 20px;
-}
-
-.step h3 {
-    color: var(--dark);
-    margin-bottom: 8px;
+    font-weight: 700;
 }
 
 .step p {
-    font-size: 14px;
     color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
 }
-
-/* DOWNLOAD */
-
-.download {
-    background: var(--dark);
-    color: white;
-    border-radius: 35px;
-    padding: 75px 30px;
-    text-align: center;
-}
-
-.download h2 {
-    font-size: 40px;
-    margin: 18px 0;
-}
-
-.download p {
-    max-width: 650px;
-    color: #d0dbd2;
-    margin: 0 auto 28px;
-}
-
-.download .btn {
-    background: white;
-    color: var(--dark);
-}
-
-.download .btn:hover {
-    background: var(--soft);
-}
-
-.download-note {
-    font-size: 12px;
-    margin-top: 20px;
-    color: #c3d1c6;
-}
-
-/* BETA */
 
 .beta {
-    background: white;
-    padding: 40px;
-    border-radius: 25px;
+    background: var(--dark);
+    color: white;
+    border-radius: 30px;
+    padding: 65px 30px;
     text-align: center;
-    border: 1px solid #eceee9;
 }
 
 .beta h2 {
-    color: var(--dark);
-    margin-bottom: 12px;
+    color: white;
+    font-size: 38px;
+    margin-bottom: 18px;
 }
 
 .beta p {
-    color: var(--muted);
-    margin-bottom: 22px;
+    color: #d1ddd3;
+    max-width: 650px;
+    margin: 0 auto 25px;
 }
 
-/* FOOTER */
+.beta .btn {
+    background: #dfeae1;
+    color: var(--dark);
+}
+
+.download {
+    text-align: center;
+}
+
+.download-box {
+    background: var(--peach);
+    border-radius: 25px;
+    padding: 45px 25px;
+}
+
+.download-box h2 {
+    margin-bottom: 15px;
+}
+
+.download-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
 
 footer {
-    padding: 40px 0;
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
     text-align: center;
+}
+
+footer p {
     color: var(--muted);
     font-size: 13px;
 }
 
 .footer-logo {
-    color: var(--green);
-    font-size: 22px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: 4px;
+    color: var(--green);
     margin-bottom: 8px;
 }
 
-.footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    margin: 15px 0;
-}
-
-.footer-links a:hover {
-    color: var(--green);
-}
-
-/* MOBILE */
-
-@media(max-width: 800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 55px 0;
+@media(max-width: 850px) {
+    .nav-links {
+        gap: 12px;
     }
 
-    .hero-visual {
-        min-height: 340px;
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        min-height: 370px;
     }
 
     .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .about-section {
-        grid-template-columns: 1fr;
-        padding: 35px;
-    }
-
-    .steps {
-        grid-template-columns: 1fr;
-    }
-
-    .navlinks {
-        gap: 12px;
-    }
-
-    .navlinks .nav-download {
-        display: none;
+    .workflow {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media(max-width: 520px) {
-    .feature-grid {
-        grid-template-columns: 1fr;
+@media(max-width: 550px) {
+    .nav-inner {
+        height: auto;
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 55px 0;
     }
 
     .hero h1 {
-        font-size: 46px;
+        font-size: 43px;
     }
 
-    .heading h2,
-    .about-section h2,
-    .download h2 {
-        font-size: 30px;
+    section {
+        padding: 55px 0;
     }
 
-    .floating {
-        font-size: 11px;
-        padding: 10px;
+    .feature-grid,
+    .workflow {
+        grid-template-columns: 1fr;
     }
 
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
+    .about-box,
+    .learning-card {
+        padding: 25px;
     }
 
-    .navlinks {
-        font-size: 12px;
+    .beta h2 {
+        font-size: 29px;
     }
 }
 </style>
@@ -524,308 +585,449 @@ footer {
 
 <body>
 
-<div class="container">
+<!-- NAVIGATION -->
+<nav>
+    <div class="container nav-inner">
+        <a href="#home" class="logo">
+            AVYRO
+            <span>DESIGN YOUR LIFE</span>
+        </a>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <a class="logo" href="#">AVYRO</a>
-
-        <div class="navlinks">
-            <a href="#features">Features</a>
+        <div class="nav-links">
             <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#learning">Learning</a>
+            <a href="#technology">Technology</a>
             <a href="#beta">Beta</a>
-            <a href="#download" class="btn nav-download">Download</a>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- HERO -->
-    <header class="hero">
-
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="container hero-grid">
         <div>
-            <span class="small-tag">🌱 Your personal growth companion</span>
+            <span class="tag">A Personal Growth Companion</span>
 
-            <h1>Design Your Life.<br><span>Define Your Future.</span></h1>
+            <h1>Design Your Life.<br>
+                <span>Define Your Future.</span>
+            </h1>
 
             <p>
-                Create meaningful routines. Organize your goals.
-                Learn new things. Take care of yourself.
-                Build a life that feels intentional — one day at a time.
+                AVYRO is a personal growth application designed to bring
+                learning, productivity, wellness and self-reflection together
+                in one place. Build better habits, discover your potential
+                and take meaningful steps toward the person you want to become.
             </p>
 
-            <div class="buttons">
-                <a class="btn" href="#features">Explore AVYRO</a>
-
-                <a class="btn btn-light"
-                   href="https://github.com/kanishkajayakumar447-cloud/AVYRO-Downloads/releases/tag/v1.0.0">
-                   Download APK
-                </a>
+            <div class="hero-buttons">
+                <a href="#features" class="btn">Explore AVYRO</a>
+                <a href="#about" class="btn btn-outline">Discover the Project</a>
             </div>
         </div>
 
-        <div class="hero-visual">
-
-            <div class="floating one">✨ Small steps matter</div>
-
+        <div class="hero-art">
             <div class="phone">
                 <div class="phone-top">
-                    <strong>AVYRO</strong>
-                    <span>🌿</span>
+                    <span>AVYRO</span>
+                    <span>☀️</span>
                 </div>
 
-                <h3>Today's intention</h3>
-                <p>Make today meaningful.</p>
+                <h3>Your day, your growth.</h3>
+                <small>Small steps create big changes.</small>
 
-                <div class="task done">✓ Morning routine</div>
-                <div class="task">📚 Learn something new</div>
-                <div class="task">📝 Reflect on today</div>
-                <div class="task">🚶 Move your body</div>
+                <div class="phone-card">
+                    <b>Today's Progress</b>
+                    3 of 5 tasks completed
+                    <div class="progress">
+                        <div></div>
+                    </div>
+                    65% completed
+                </div>
 
-                <p style="margin-top:18px;">Daily progress</p>
+                <div class="phone-card purple">
+                    <b>📚 Learning Studio</b>
+                    Keep learning something new today.
+                </div>
 
-                <div class="progress">
-                    <div class="progress-fill"></div>
+                <div class="phone-card orange">
+                    <b>🌱 Daily Intention</b>
+                    Focus on progress, not perfection.
+                </div>
+
+                <div class="phone-card">
+                    <b>🚶 Movement</b>
+                    Take a little time to move your body.
                 </div>
             </div>
+        </div>
+    </div>
+</header>
 
-            <div class="floating two">💚 Progress over perfection</div>
-
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="section-heading">
+            <span class="tag">About the Project</span>
+            <h2>More than a productivity app</h2>
+            <p>
+                AVYRO was created with a simple idea: personal growth
+                should be organized, accessible, meaningful and achievable
+                every day.
+            </p>
         </div>
 
-    </header>
+        <div class="about-grid">
+            <div class="about-box">
+                <h3>One place for your growth journey.</h3>
 
-</div>
+                <p>
+                    Modern life can make it difficult to balance learning,
+                    responsibilities, health, goals and personal reflection.
+                    AVYRO brings these areas together into a single digital
+                    companion, helping users create routines, track progress
+                    and stay connected with their goals.
+                </p>
+
+                <br>
+
+                <p>
+                    Instead of focusing only on productivity, AVYRO
+                    encourages balanced growth — learning, doing, reflecting
+                    and taking care of yourself.
+                </p>
+            </div>
+
+            <div class="values">
+                <div class="value">
+                    <h4>🌱 Grow at your own pace</h4>
+                    <p>Focus on consistent improvement instead of perfection.</p>
+                </div>
+
+                <div class="value">
+                    <h4>🎯 Make your goals actionable</h4>
+                    <p>Turn your intentions into manageable daily tasks.</p>
+                </div>
+
+                <div class="value">
+                    <h4>🧠 Keep learning</h4>
+                    <p>Explore knowledge, develop skills and stay curious.</p>
+                </div>
+
+                <div class="value">
+                    <h4>🌿 Build a balanced life</h4>
+                    <p>Make space for productivity, wellness and reflection.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- FEATURES -->
-<section id="features">
+<section id="features" class="features">
     <div class="container">
-
-        <div class="heading">
-            <span class="small-tag">Everything in one place</span>
-            <h2>Your journey. Your growth.</h2>
+        <div class="section-heading">
+            <span class="tag">Features</span>
+            <h2>Your personal growth toolkit</h2>
             <p>
-                A collection of tools designed to support your daily life,
-                personal development and learning.
+                Thoughtfully designed tools to help you organize your day,
+                learn continuously and understand your progress.
             </p>
         </div>
 
         <div class="feature-grid">
 
             <div class="feature">
-                <div class="icon green">📅</div>
+                <div class="feature-icon">📅</div>
                 <h3>Planner</h3>
-                <p>Plan your day, organize tasks, set priorities and keep track of what matters.</p>
+                <p>
+                    Organize daily tasks, manage priorities, plan tomorrow
+                    and create routines that work with your schedule.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon purple">📚</div>
+                <div class="feature-icon">📚</div>
                 <h3>Learning Studio</h3>
-                <p>Explore knowledge, ask questions, learn concepts and grow your skills.</p>
+                <p>
+                    Learn new concepts, ask questions, explore topics
+                    and build your knowledge with an AI learning companion.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon orange">🌱</div>
+                <div class="feature-icon">🤖</div>
                 <h3>Growth Companion</h3>
-                <p>Gentle guidance for your routines, goals, wellbeing and personal growth.</p>
+                <p>
+                    Receive supportive guidance around habits, motivation,
+                    wellness, movement, sleep and everyday personal growth.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon purple">📰</div>
+                <div class="feature-icon">📰</div>
                 <h3>News</h3>
-                <p>Stay connected with current topics, discover information and explore the world.</p>
+                <p>
+                    Explore news and interesting updates to stay informed
+                    about the world and discover new ideas.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon green">🔖</div>
+                <div class="feature-icon">🔖</div>
+                <h3>Saved News</h3>
+                <p>
+                    Save interesting articles and revisit useful
+                    information whenever you want.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📖</div>
                 <h3>Library</h3>
-                <p>Keep useful resources and saved information organized for easy access.</p>
+                <p>
+                    Keep useful resources, learning materials and
+                    information organized in your personal collection.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon orange">📖</div>
+                <div class="feature-icon">✍️</div>
                 <h3>Diary</h3>
-                <p>Write your thoughts, reflect on experiences and create a personal space.</p>
+                <p>
+                    Record thoughts, capture experiences, reflect on
+                    your day and create space for self-awareness.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon green">📈</div>
+                <div class="feature-icon">📊</div>
                 <h3>Growth Analytics</h3>
-                <p>Reflect on your daily activity and observe your consistency over time.</p>
+                <p>
+                    Review your daily progress, task completion and
+                    consistency to better understand your growth journey.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon orange">🚶</div>
+                <div class="feature-icon">🚶</div>
                 <h3>Movement</h3>
-                <p>Keep track of daily movement and work towards your activity goals.</p>
+                <p>
+                    Track daily steps, set movement goals and encourage
+                    yourself to stay active throughout the day.
+                </p>
             </div>
 
             <div class="feature">
-                <div class="icon purple">💭</div>
-                <h3>Reflection</h3>
-                <p>Make time for your intentions, thoughts, progress and personal reflections.</p>
+                <div class="feature-icon">🌤️</div>
+                <h3>Daily Reflection</h3>
+                <p>
+                    Start your day with an intention and end it by
+                    reflecting on your progress and experiences.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>Multiple Languages</h3>
+                <p>
+                    Designed with multilingual accessibility in mind,
+                    helping users experience the app in their preferred language.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⚙️</div>
+                <h3>Personalization</h3>
+                <p>
+                    Customize your experience and organize your personal
+                    growth journey according to your preferences.
+                </p>
             </div>
 
         </div>
-
     </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
+<!-- LEARNING -->
+<section id="learning" class="learning">
     <div class="container">
+        <div class="section-heading">
+            <span class="tag">Learn & Improve</span>
+            <h2>Knowledge meets personal development</h2>
+            <p>
+                AVYRO is designed to help users not only organize their
+                lives but also continuously develop their knowledge and skills.
+            </p>
+        </div>
 
-        <div class="about-section">
+        <div class="learning-grid">
 
-            <div>
-                <span class="small-tag">About AVYRO</span>
-
-                <h2>A calmer way to work on yourself.</h2>
+            <div class="learning-card green">
+                <h3>📘 Learning Studio</h3>
 
                 <p>
-                    AVYRO was created around the idea that personal growth
-                    doesn't need to be complicated. You don't need to change
-                    everything in one day. You only need to begin, keep going
-                    and give yourself room to grow.
+                    A space for curiosity, learning and understanding.
+                    The Learning Studio combines an AI Teacher with
+                    learning support tools.
                 </p>
 
-                <p style="margin-top:15px;">
-                    From planning and learning to movement and reflection,
-                    AVYRO brings different parts of your personal growth
-                    journey into one experience.
-                </p>
+                <ul>
+                    <li>Ask questions and understand concepts</li>
+                    <li>Explore different subjects</li>
+                    <li>Learn step-by-step</li>
+                    <li>Save useful answers</li>
+                    <li>Revisit previously learned information</li>
+                </ul>
             </div>
 
-            <div class="values">
+            <div class="learning-card purple">
+                <h3>🌱 Growth Companion</h3>
 
-                <div class="value">
-                    <strong>🌿 Intentional living</strong>
-                    <span>Make time for what truly matters.</span>
-                </div>
+                <p>
+                    A supportive companion for everyday improvement,
+                    helping users create a healthier and more balanced lifestyle.
+                </p>
 
-                <div class="value">
-                    <strong>🎯 Consistent progress</strong>
-                    <span>Small actions can create meaningful change.</span>
-                </div>
-
-                <div class="value">
-                    <strong>🧠 Lifelong learning</strong>
-                    <span>Stay curious and keep discovering.</span>
-                </div>
-
-                <div class="value">
-                    <strong>💚 Balanced wellbeing</strong>
-                    <span>Grow without forgetting to care for yourself.</span>
-                </div>
-
+                <ul>
+                    <li>Daily motivation and encouragement</li>
+                    <li>Habit-building guidance</li>
+                    <li>Movement and exercise suggestions</li>
+                    <li>Food and hydration guidance</li>
+                    <li>Sleep and stress-management suggestions</li>
+                </ul>
             </div>
 
         </div>
-
     </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section>
+<section id="journey">
     <div class="container">
-
-        <div class="heading">
-            <span class="small-tag">Start simple</span>
-            <h2>Begin with three steps.</h2>
-            <p>You don't need a perfect plan. Start where you are.</p>
+        <div class="section-heading">
+            <span class="tag">Your Journey</span>
+            <h2>Simple steps. Meaningful growth.</h2>
+            <p>Build your personal growth journey one day at a time.</p>
         </div>
 
-        <div class="steps">
+        <div class="workflow">
 
             <div class="step">
-                <div class="number">1</div>
-                <h3>Set your intention</h3>
-                <p>Decide what matters to you today and give your day a direction.</p>
+                <div class="step-number">01</div>
+                <h3>Plan</h3>
+                <p>Set your intentions and organize what matters today.</p>
             </div>
 
             <div class="step">
-                <div class="number">2</div>
-                <h3>Take small actions</h3>
-                <p>Use your planner, learn, move and make time for yourself.</p>
+                <div class="step-number">02</div>
+                <h3>Learn</h3>
+                <p>Discover something new and develop your knowledge.</p>
             </div>
 
             <div class="step">
-                <div class="number">3</div>
-                <h3>Reflect and grow</h3>
-                <p>Look back at your progress and continue tomorrow with kindness.</p>
+                <div class="step-number">03</div>
+                <h3>Act</h3>
+                <p>Take small steps toward your goals and healthy habits.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Reflect</h3>
+                <p>Review your day, understand yourself and keep growing.</p>
             </div>
 
         </div>
+    </div>
+</section>
 
+<!-- TECHNOLOGY -->
+<section id="technology" class="tech">
+    <div class="container">
+        <div class="section-heading">
+            <span class="tag">Behind AVYRO</span>
+            <h2>Technology Stack</h2>
+            <p>
+                Built using modern development technologies with a focus
+                on application functionality, accessibility and usability.
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-item">☕ Java</div>
+            <div class="tech-item">🌱 Spring Boot</div>
+            <div class="tech-item">🔐 Spring Security</div>
+            <div class="tech-item">🗄️ H2 Database</div>
+            <div class="tech-item">🌐 HTML5</div>
+            <div class="tech-item">🎨 CSS3</div>
+            <div class="tech-item">⚡ JavaScript</div>
+            <div class="tech-item">📱 Android</div>
+            <div class="tech-item">🔗 REST APIs</div>
+            <div class="tech-item">🤖 Ollama AI</div>
+            <div class="tech-item">🐙 Git & GitHub</div>
+        </div>
+    </div>
+</section>
+
+<!-- BETA -->
+<section id="beta">
+    <div class="container">
+        <div class="beta">
+            <span class="tag">Early Development</span>
+
+            <h2>Be part of AVYRO's journey.</h2>
+
+            <p>
+                AVYRO is evolving through development, testing and feedback.
+                Early testers help us identify issues, improve usability
+                and make the experience better for everyone.
+            </p>
+
+            <a href="#download" class="btn">Explore Beta</a>
+        </div>
     </div>
 </section>
 
 <!-- DOWNLOAD -->
-<section id="download">
+<section id="download" class="download">
     <div class="container">
+        <div class="download-box">
+            <span class="tag">Discover AVYRO</span>
 
-        <div class="download">
-            <span class="small-tag">Android application</span>
-
-            <h2>Your next chapter begins here.</h2>
+            <h2>Start building your better tomorrow.</h2>
 
             <p>
-                Download AVYRO for Android and explore your personal growth journey.
-                Start building habits, planning your days and discovering new things.
+                Explore AVYRO and become part of a journey focused on
+                learning, growth, productivity and well-being.
             </p>
 
-            <a class="btn"
-               href="https://github.com/kanishkajayakumar447-cloud/AVYRO-Downloads/releases/tag/v1.0.0">
-               📱 Download AVYRO APK
+            <a href="https://github.com/kanishkajayakumar447-cloud"
+               target="_blank"
+               class="btn">
+                Visit GitHub
             </a>
 
-            <p class="download-note">
-                Android installation · GitHub release
+            <p style="margin-top:20px;font-size:13px;">
+                Android APK download link will be updated here.
             </p>
         </div>
-
-    </div>
-</section>
-
-<!-- BETA TEST -->
-<section id="beta">
-    <div class="container">
-
-        <div class="beta">
-            <span class="small-tag">Help us improve</span>
-
-            <h2>Be part of AVYRO's journey 🌱</h2>
-
-            <p>
-                We're inviting people to explore AVYRO, test its features,
-                share their experience and help us make the app better.
-            </p>
-
-            <a class="btn btn-light"
-               href="https://github.com/kanishkajayakumar447-cloud/AVYRO-Downloads/releases/tag/v1.0.0">
-               Get the Beta App
-            </a>
-
-        </div>
-
     </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
     <div class="container">
-
         <div class="footer-logo">AVYRO</div>
 
         <p>Design Your Life. Define Your Future.</p>
 
-        <div class="footer-links">
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
-            <a href="#download">Download</a>
-            <a href="#beta">Beta Testing</a>
-        </div>
+        <p style="margin-top:10px;">
+            A personal growth project built with passion.
+        </p>
 
-        <p>© 2026 AVYRO. Made with care.</p>
-
+        <p style="margin-top:15px;">
+            © 2026 AVYRO. All rights reserved.
+        </p>
     </div>
 </footer>
 
